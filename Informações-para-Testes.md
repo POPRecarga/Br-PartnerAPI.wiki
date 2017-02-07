@@ -1,59 +1,61 @@
-# Sandbox
-The sandbox environment is a version of our API that work exactly like the real one, but used only for tests. In this environment you can make all the API calls and transactions you want, but they use a different database and are not computed as real ones.
+# Ambiente de Teste
+Nós disponibilizamos para nossos parceiros uma versão de testes da nossa API para facilitar nos testes de integração. Ela funciona exatamente igual à versão de produção, e nela você pode criar contas de usuário, transações e testar todas as nossas funcionalidades.
 
-## Sandbox Links
-### Sandbox API
+## Links do Ambiente de Teste
+### API
 https://api.sandbox.inpdv.com.br
 
-This is the URL of the sandbox API. If you want to do any test we have an example store created that you can use:
+Essa é a URL do nosso Ambiente de Teste. Caso você queira fazer transações de teste você pode usar as credenciais da nossa loja de exemplo:
 
-**Sandbox Store Credentials**
+**Credenciais da Loja Exemplo**
 ```
 client_id = 3
 client_secret = 3333
 ```
-This store have OneClickPayment Scope and can do both One Time Payments and Recurring/OneClick Payments.
->For more information on how to use the API click [here](https://github.com/POPRecarga/PartnerAPI/wiki#how-to-use)
+Essa loja possui as permissões para realizar tanto a compras normais, como compras com 1 clique.
+>Para mais informações sobre como usar nossa API clique [aqui](https://github.com/POPRecarga/PartnerAPI/wiki#how-to-use)
 
-### Creating an User Account in Sandbox
+### Criando um Usuário no Ambiente de Testes
 
-In order to create an user account and test our API you will need a working cell phone that can receive SMS. We recommend following this 2-Step Process.
+Para criar um novo usuário nosso ambiente de testes você vai precisar de um celular que seja capaz de receber mensagens de SMS. Recomendamos seguir os dois passos abaixo.
 
-#### 1.Adding Credit to your account
+#### 1.Adicionando Créditos na Conta
 
-If you want to create a new account or just add more credit to, it use our sandbox Simulator POS:
+Se você quer criar uma conta nova, ou apenas adicionar mais crédito em uma já existente use nosso POS Virtual:
 https://pos.sandbox.inpdv.com.br
 
-_Choose the POP as recharge option_
+_Escolha POP como opção de Recarga_
 
 ![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/POS_Step1.PNG)
 
-_Select the amount you want to add to your number_
+_Selecione a quantidade de saldo que você quer adicionar_
 
 ![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/POS_Step2.PNG)
 
-_Type and confirm your number with the area code_
+_Digite e confirme o número do seu celular com o código regional_
 
 ![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/POS_Step3n4.PNG)
 
-_Execute the operation_
+_Confirme e conclua a operação_
 
 ![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/POS_Step5.PNG)
 
-**If it is the first time you add credit you will need to activate it.**
+**Se é a primeira vez que você adicionar créditos a um número, você precisará ativar sua conta.**
 
-#### 2.Account Activation
-There are two ways to activate your account. 
+#### 2.Ativação de Conta
+Existe duas maneiras de ativar sua conta POP. 
  
-+ Via SMS - After completing the first recharge you will receive a SMS asking for your CPF. All you need to do is send your CPF to 29800 and confirm your account creation.
-+ Via Site - If you can't confirm your account via SMS you can use the user portal in order to make your first acess [Sandbox User Portal](https://portal.sandbox.inpdv.com.br/account).
++ Via SMS - Depois de completar sua primeira recarga, você recebera um SMS pedindo para responder seu CPF. Basta enviar um SMS(gratuitamente) com seu CPF para a LA 29800 para ativar sua conta.
++ Via Site - Caso você não consiga ativar sua conta via SMS, você pode usar nosso portal de testes para ativar sua conta. 
 
-### Sandbox User Portal
-This portal can be used to create/access your account, and see your personal information, transaction history, contact information, etc.
-https://portal.sandbox.inpdv.com.br/account
+### Portal de Testes
+Esse portal pode ser usado para criar e acessar sua conta. Ele é idêntico ao portal pessoal dos usuários em produção, nele você pode ver todas as suas informações pessoais, bem como seu histórico de transações. 
 
-### Working Simulator Store
-This site is a sample of E-commerce that use pop as a payment method. You can try it using your Sandbox user account to understand the purchase flux here.
+Acesse aqui o [Portal de Testes](https://portal.sandbox.inpdv.com.br/account).
 
-https://store.sandbox.inpdv.com.br
+### Loja Virtual
+Esse site é um exemplo simples de Loja Virtual que usa POPRecarga como método de pagamento. Nele você pode usar sua conta de teste para testar o fluxo de compras online usando o POPRecarga como método de pagamento.
+
+
+Acesse aqui a [Loja Virtual](https://store.sandbox.inpdv.com.br).
 
