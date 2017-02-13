@@ -423,9 +423,9 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
-**Partial Chargeback**
+**Estorno Parcial**
 
-You can also execute a partial chargeback. The request is very similar but you need to inform our API the amount you want to chargeback:
+Você também pode executar um estorno parcial. O pedido é muito semelhante, mas você precisa informar para nossa API o valor que você deseja estornar:
 ```
 PUT /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/partial HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -434,61 +434,61 @@ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 
 "25.52"
 ```
-The same transaction may have any number of partial chargebacks you want, but the sum of their amounts must be equal or lower than the original transaction.
+A mesma transação pode ter qualquer número de estornos parciais que você desejar, mas a soma de seus valores deve ser igual ou inferior à transação original.
 <br />
 <br />
 <br />
 <br />
 <br />
 
-#API RESOURCE REFERENCE
-**For resources below use as base API URL https://api.sandbox.inpdv.com.br**
+#REFERENCIA DE RECURSOS DA API
+**Para os recursos abaixo, use como base a API https://api.sandbox.inpdv.com.br**
 
-##1.Authentications
+##1.Autenticação
 
 |Method	|Resource|Notes	|
 |---	|---	 |---	    |
-|POST|/token|Retrieves an access token to use the system|
-For more authentication samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Authentication)
+|POST|/token|Recupera um token de acesso para usar o sistema|
+Para mais exemplos de autenticação [clique aqui](https://github.com/POPRecarga/Br-PartnerAPI/wiki/Exemplos_Autentica%C3%A7%C3%A3o)
 <br />
 
-##2.Payment
-Only authenticated user can do this.
+##2.Pagamento
+>Somente usuários autenticados podem fazer isso.
 
 |Method|Resource|Notes|
 |---	|---	|---	|
-|POST|/payments|Creates a new payment in the system.|
-|PUT|/payments/{transactionId}/execute| Execute the specified transaction.|
-|GET|/payments/{transactionId}/token/|Resend a new token for a specified transaction.|
-|PUT|/payments/{transactionId}/token/{token}| Authorize the specified transaction using specified token.|
-|GET|/payments/{transactionId}|Retrieve payment transaction details.|
-|PUT|/payments/{transactionId}/cancel|Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.|
-For more payment samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Payments)
+|POST|/payments|Cria um novo pagamento no sistema.|
+|PUT|/payments/{transactionId}/execute| Executa a transação especificada.|
+|GET|/payments/{transactionId}/token/|Reenvie um novo token para uma transação especificada.|
+|PUT|/payments/{transactionId}/token/{token}| Autorize a transação especificada usando token especificado.|
+|GET|/payments/{transactionId}|Recuperar detalhes da transação de pagamento.|
+|PUT|/payments/{transactionId}/cancel|Cancela a transação não executada. Apenas as transações pendentes, autorizadas e inativas podem ser canceladas.|
+Para obter mais exemplos de pagamento [clique aqui](https://github.com/POPRecarga/Br-PartnerAPI/wiki/Exemplos_Pagamentos)
 <br />
 
-##3.Recurring
-> Only special authenticated user can do this.
+##3.Recorrência
+> Somente usuários especialmente autenticados podem fazer isso.
 
 |Method|Resource|Notes|
 |---	|---	|---	|
-|PUT|/recurring/{identifier}|Generate an OTPassword for the client.|
-|POST|/recurring/authorize/{identifier}|Authorize your application to use OCTB with the user recurringToken value.|
-|POST|/recurring/payment|Creates and executes an approved payment in the system.|
-|PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
-For more recurring samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Recurring)
+|PUT|/recurring/{identifier}|Gera um OTPassword para o cliente.|
+|POST|/recurring/authorize/{identifier}|Autorize sua aplicação a usar OCTB com o recurringToken do usuário.|
+|POST|/recurring/payment|Cria e executa um pagamento aprovado no sistema.|
+|PUT|/recurring/cancel/{identifier}|Cancela o token de relação OCTB.|
+Para mais exemplos de recorrência [clique aqui](https://github.com/POPRecarga/Br-PartnerAPI/wiki/Exemplos_Recorrencia)
 
 <br />
 
-##4.Chargeback
->Only authenticated user can do this.
+##4.Estorno
+>Somente usuários autenticados podem fazer isso.
 
 |Method|Resource|Notes|
 |---|---|---|
-|GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
-|PUT|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
-For more chargebacks samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Chargeback)
+|GET|/chargebacks/{transactionId}|Executa o estorno da transação.| 
+|PUT|/chargebacks/{transactionId}/partial|Executa o estorno parcial.|
+Para mais exemplo de estorno [clique aqui](https://github.com/POPRecarga/Br-PartnerAPI/wiki/Exemplos_Estorno)
 <br />
 
-#Contact
+#Contato
 **suporte@inpdv.com.br**
 
