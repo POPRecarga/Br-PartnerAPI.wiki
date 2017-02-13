@@ -35,7 +35,7 @@ Se você precisa de um novo método de pagamento para seu site, a InPDV te ofere
 Existem 3 etapas simples para realizar sua primeira chamada na nossa API REST.
 
 ###1.1.Criar uma Aplicação
-Peça seu  ''client_id''  e ''client_secret'' para o time InPDV(**suporte@inpdv.com.br**), ou use nossa [Loja de Exemplo](https://github.com/POPRecarga/PartnerAPI/wiki/Sandbox-Informations#sandbox-api) para testar as chamadas na nossa API.
+Peça seu  ''client_id''  e ''client_secret'' para o time InPDV(**suporte@inpdv.com.br**), ou use nossa [Loja de Exemplo](https://github.com/POPRecarga/Br-PartnerAPI/wiki/Informa%C3%A7%C3%B5es-para-Testes#api) para testar as chamadas na nossa API.
 
 ###1.2.Obter um token de acesso
 Antes de sua aplicação ser capaz de acessar a parte privada de nossa API, ela precisa obter um Token de Acesso. Para fazer isso, basta realizar um HTTP Basic Authentication no caminho /token usando o seu client_id e secret incluindo a chave grant_type predefinido como client_credentials no corpo da requisição. Nosso servidor de autorização vai responder sua chamada com um Token de Acesso. O Tipo especifico de Token que a InPDV fornece é chamado de “Bearer Token”.
