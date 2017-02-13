@@ -1,17 +1,17 @@
-#Payment
-Only authenticated user can do this.
+#Pagamento
+Somente o usuários autenticados podem fazer isso.
 
-|Method|Resource|Notes|
+|Método|Recurso|Notas|
 |---	|---	|---	|
-|POST|/payments|Creates a new payment in the system.|
-|GET|/payments/{transactionId}|Retrieve payment transaction details.|
-|GET|/payments/{transactionId}/token/|Resend a new token for a specified transaction.|
-|PUT|/payments/{transactionId}/token/{token}| Authorize the specified transaction using specified token.|
-|PUT|/payments/{transactionId}/execute| Execute the specified transaction.|
-|PUT|/payments/{transactionId}/cancel|Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.|
+|POST|/payments|Cria um novo pagamento no sistema.|
+|GET|/payments/{transactionId}|Recupera detalhes da transação de pagamento.|
+|GET|/payments/{transactionId}/token/|Reenvia um novo token para a transação especificada.|
+|PUT|/payments/{transactionId}/token/{token}| Autoriza a transação especificada usando token especificado.|
+|PUT|/payments/{transactionId}/execute| Executa a transação especificada.|
+|PUT|/payments/{transactionId}/cancel| Cancela transação não executada. Apenas as transações pendentes, autorizadas e inativas podem ser canceladas.|
 
-## Requests
-**Valid POST request at /payments:**
+## Requisições
+**Requisição POST valida no recurso /payments:**
 ```
 POST /payments HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -32,7 +32,7 @@ Content-Length: 187
 ```
 <br/>
 
-**Valid GET request at /payments/{transaction}:**
+**Requisição GET valida no recurso /payments/{transaction}:**
 ```
 GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -42,7 +42,7 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_3ap7ISSw…
 ```
 <br/>
 
-**Valid GET request at /payments/{transaction}/token:**
+**Requisição GET no recurso /payments/{transaction}/token:**
 ```
 GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -52,7 +52,7 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
 ```
 <br/>
 
-**Valid PUT request at /payments/{transaction}/token/{token}:**
+**Requisição PUT valida no recurso /payments/{transaction}/token/{token}:**
 ```
 GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token/648741 HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -62,7 +62,7 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
 ```
 <br/>
 
-**Valid PUT request at /payments/{transaction}/execute:**
+**Requisição PUT valida no recurso /payments/{transaction}/execute:**
 ```
 PUT /payments/0972741f-7aa1-47b8-a1aa-8774c7031c1c/execute HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -72,7 +72,7 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
 ```
 <br/>
 
-**Valid PUT request at /payments/{transaction}/cancel:**
+**Requisição PUT no recurso /payments/{transaction}/cancel:**
 ```
 PUT /payments/a48bfd6b-c671-4354-9cb9-49bcf196faf9/cancel HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -82,9 +82,9 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fRWRRjH8v…
 ```
 <br/>
 
-## Responses
+## Respostas
 
-**Success POST response from /payments:**
+**Resposta de sucesso vinda do recurso /payments:**
 ```
 HTTP/1.1 201 Created
 Content-Length: 474
@@ -103,7 +103,7 @@ Content-Length: 474
 ```
 <br/>
 
-**Invalid amount POST response from /payments:**
+**Resposta de valor invalido vinda do recurso /payments:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 148
@@ -114,13 +114,13 @@ Content-Length: 148
     "message":"The amount must be greater than 0\r\nParameter name: amount"
 }
 ```
-> OBS: any invalid paramter will come with the same 400 error, but with different messages
+> OBS: Qualquer parâmetro inválido virá com o mesmo erro 400, mas com mensagens diferentes
 
 <br/>
 
 
 
-**Sucess GET response at /payments/{transaction}:**
+**Resposta de sucesso do recurso /payments/{transaction}:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 92
@@ -134,7 +134,7 @@ Content-Length: 92
 ```
 <br/>
 
-**Sucess GET response at /payments/{transaction} when the transaction have one or more chargebacks:**
+**Resposta de sucesso vinda do recurso  /payments/{transaction} quando a transação tiver um ou mais estornos:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 92
@@ -152,10 +152,10 @@ Content-Length: 92
     ]
 }
 ```
-> The amount is the original transaction amount, and the chargebacks are links to this transaction chargebacks
+> O valor é o valor da transação original e os estornos são links para as transações de estorno
 <br/>
 
-**GET response at /payments/{transaction} using wrong transaction:**
+**Resposta do recurso /payments/{transaction} quando a transação especificada não existe:**
 ```
 HTTP/1.1 404 Not Found
 Content-Length: 177
@@ -172,7 +172,7 @@ Content-Length: 177
 <br/>
 
 
-**Success PUT response from /payments/{transaction}/token:**
+**Resposta de sucesso do recurso /payments/{transaction}/token:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 4
@@ -182,7 +182,7 @@ true
 <br/>
 
 
-**Success PUT response from /payments/{transaction}/token/{token}:**
+**Resposta de sucesso do recurso /payments/{transaction}/token/{token}:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 458
@@ -201,7 +201,7 @@ Content-Length: 458
 ```
 <br/>
 
-**Expired Transaction PUT response from /payments/{transaction}/token/{token}:**
+**Resposta do recurso /payments/{transaction}/token/{token} quando a transação está expirada:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 154
@@ -215,7 +215,7 @@ Content-Length: 154
 ```
 <br/>
 
-**Executed/canceled Transaction PUT response from /payments/{transaction}/token/{token}:**
+**Resposta do recurso /payments/{transaction}/token/{token} quando a transação está cancelada/finalizada:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 156
@@ -229,7 +229,7 @@ Content-Length: 156
 ```
 <br/>
 
-**Wrong token PUT response from /payments/{transaction}/token/{token}:**
+**Resposta do recurso /payments/{transaction}/token/{token} quando o token é errado:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 170
@@ -241,11 +241,11 @@ Content-Length: 170
     "message":"The transaction token is invalid."
 }
 ```
-> If the user fail 3 times his account is locked and must unlock it before making any other purchase.
+> Se o usuário falhar 3 vezes sua conta será bloqueada e deve desbloqueá-la antes de fazer qualquer outra compra.
 
 <br/>
 
-**Already used token response from /payments/{transaction}/token/{token}:**
+**Resposta do recurso /payments/{transaction}/token/{token} quando o token já foi usado:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 121
@@ -257,12 +257,12 @@ Content-Length: 121
     "message":"token already used"
 }
 ```
-> For security reasons the token is a TOTP. If the time-valid token was already used the user must wait until a new token can be generated.
+> Por razões de segurança, o token é um TOTP. Se o token já foi usado, o usuário deve esperar até que um novo token possa ser gerado.
 
 <br/>
 
 
-**Success PUT response from /payments/{transaction}/execute:**
+**Resposta de sucesso do recurso /payments/{transaction}/execute:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 186
@@ -276,7 +276,7 @@ Content-Length: 186
 ```
 <br/>
 
-**PUT response from /payments/{transaction}/execute when the transaction was not Authorized:**
+**Resposta do recurso /payments/{transaction}/execute quando a transação ainda não foi autorizada:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 145
@@ -290,7 +290,7 @@ Content-Length: 145
 <br/>
 
 
-**Success PUT response from /payments/{transaction}/cancel:**
+**Resposta de sucesso do recurso /payments/{transaction}/cancel:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 187
