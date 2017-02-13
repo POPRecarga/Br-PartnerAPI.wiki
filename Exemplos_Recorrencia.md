@@ -1,18 +1,18 @@
 #Recurring
 
-|Method|Resource|Notes|
+|Metodo|Recurso|Notas|
 |---	|---	|---	|
-|PUT|/recurring/{identifier}|Generate an OTPassword for the client.|
-|POST|/recurring/authorize/{identifier}|Authorize your application to use OCTB with the user recurringToken value.|
-|POST|/recurring/payment|Creates and executes an approved payment in the system.|
-|PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
+|PUT|/recurring/{identifier}|Gerar um OTPassword para o cliente.|
+|POST|/recurring/authorize/{identifier}|Autorizar a aplicação a usar o OCTB com o token recorrente do usuário.|
+|POST|/recurring/payment|Cria, aprova e executa um pagamento no sistema.|
+|PUT|/recurring/cancel/{identifier}|Cancela o token de relação OCTB.|
 
-####Here are some samples resquest and responses of the Recurring API using fiddler:
+####Aqui estão algumas amostras de requisições e respostas da API Recorrente usando fiddler:
 <br/>
 
-##Requests
+##Requisições
 
-**Valid PUT request at /recurring/{identifier}:**
+**Requisição PUT valida no recurso /recurring/{identifier}:**
 ```
 PUT /recurring/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -23,7 +23,7 @@ Content-Length: 2
 ```
 <br/>
 
-**Valid POST request at /recurring/authorize/{identifier}:**
+**Requisição POST valida no recurso /recurring/authorize/{identifier}:**
 ```
 POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -35,7 +35,7 @@ Content-Length: 8
 ```
 <br/>
 
-**Valid POST request at /recurring/payment request:**
+**Requisição POST valida no recurso /recurring/payment request:**
 ```
 POST /recurring/payment HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -53,10 +53,10 @@ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
     }
 }
 ```
-> _brandId and currencyCode are optional._
+> _brandId e currencyCode são opicionais._
 <br/>
 
-**Valid PUT request at /recurring/cancel:**
+**Requisição PUT valida no recurso /recurring/cancel:**
 ```
 PUT /recurring/cancel/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -67,15 +67,15 @@ Content-Length: 0
 ```
 <br/>
 
-## Responses
+## Respostas
 
-**Success PUT response from /recurring/{identifier}:**
+**Resposta de sucesso do recurso /recurring/{identifier}:**
 ```
 HTTP/1.1 200 OK
 ```
 <br/>
 
-**Success POST response from /recurring/authorize/{identifier}:**
+**Resposta de sucesso do recurso /recurring/authorize/{identifier}:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 130
@@ -85,7 +85,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Wrong OTPassowrd PUT response from /recurring/authorize/{identifier}:**
+**Resposta de OTPassword errado do recurso /recurring/authorize/{identifier}:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 130
@@ -103,7 +103,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Success POST response from /recurring/payment response:**
+**Resposta de sucesso do recurso /recurring/payment response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 186
@@ -118,7 +118,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Success PUT response from /recurring/cancel:**
+**Resposta de sucesso do recurso /recurring/cancel:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 0
