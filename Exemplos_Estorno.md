@@ -1,13 +1,13 @@
-#Chargeback
+#Estorno
 
-|Method|Resource|Notes|
+|Método|Recurso|Notas|
 |---|---|---|
-|GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
-|PUT|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
+|GET|/chargebacks/{transactionId}|Executa o estorno da transação.| 
+|PUT|/chargebacks/{transactionId}/partial|Executa o estorno parcial da transação.|
 
-## Requests
+## Requisições
 
-**Valid GET request at /chargebacks/{transaction}:**
+**Requisição válida GET no recurso /chargebacks/{transaction}:**
 ```
 GET /chargebacks/c3d6f7e5-1623-45b0-a581-c1f47f201816 HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -18,7 +18,7 @@ Content-Length: 2
 ```
 <br/>
 
-**Valid PUT request at /chargebacks/{transaction}/partial:**
+**Requisição válida PUT no recurso /chargebacks/{transaction}/partial:**
 ```
 PUT /chargebacks/144988a1-15d6-46c3-acd5-b1f3b6f35ce9/partial HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -27,10 +27,10 @@ Authorization: Bearer U_H5WZbAjoF5nFLIn5SvZff7Dumk_-m_fiAPDA7PsVp
 
 "10.50"
 ```
-> 10.50 is the value of the partial chargeback
+> 10.50 é o valor do estorno parcial
 
-## Responses
-**Success GET response from /chargebacks/{transaction} or Success PUT response from /chargebacks/{transaction}/partial:**
+## Respostas
+**Resposta de sucesso vinda dos recursos /chargebacks/{transaction} ou /chargebacks/{transaction}/partial:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 91
@@ -43,10 +43,10 @@ Content-Type: application/json; charset=utf-8
     "links":[]
 }
 ```
-> OBS: The response id is the chargeback transactionId.
+> OBS: O ID da resposta é o transactionId do estorno.
 
 <br/>
-**PUT response from /chargebacks/{transaction}/partial when the sum of chargebacks is higher than the original transaction or when you try to fully chargeback the same transaction again:**
+**Resposta do recurso /chargebacks/{transaction}/partial quando a soma dos estornos é maior do que a transação original, ou quando você tenta fazer o estorno total de uma transação que já foi estornada:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 160
@@ -62,11 +62,11 @@ Content-Type: application/json; charset=utf-8
     "message":"The chargeback exceeds the transaction available amount."
 }
 ```
-> OBS: This error happens when you try to chargeback a transaction that was already chargebacked or when the transaction you tried to chargeback isn't finished.
+> OBS: Esse erro ocorre quando você tenta estornar uma transação que já foi estornada ou quando a transação que você tentou fazer estorno não está concluída.
 
 <br/>
 
-**GET response from /chargebacks/{transaction} when its over the chargeback time limit:**
+**Resposta do recurso /chargebacks/{transaction} quando o tempo limite para se realizar o estorno já passou:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 140
@@ -79,6 +79,5 @@ Content-Type: application/json; charset=utf-8
     "message":"The transaction can't receive a chargeback because its time limit is expired."
 }
 ```
-> OBS: This error happens when you try to chargeback a transaction that was already chargebacked or when the transaction you tried to chargeback isn't finished.
 
 <br/>
