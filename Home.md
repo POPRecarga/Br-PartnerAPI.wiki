@@ -1,46 +1,46 @@
-#Quick Links
-- [HOW TO USE](#how-to-use) 
-  - [1.Authentication](#1authentication) 
-    - [1.1.Create Application](#11create-application)
-    - [1.2.Obtain an acess token](#12obtain-an-access-token)
-    - [1.3.Make an API call](#13make-an-api-call)
-  - [2.One-Time Payment](#2one-time-payment)
-    - [2.1.Make your first payment](#21make-your-first-payment)
-      - [2.1.1.Create Payment](#211create-payment)
-      - [2.1.2.Payment Approval](#212payment-approval)
-      - [2.1.3.Cancel Payment](#213cancel-payment)
-      - [2.1.4.Execute Payment](#214execute-payment)
-  - [3.Recurring Payments](#3recurring-payments)
-    - [3.1.Getting a RecurringToken](#31getting-a-recurringtoken)
-    - [3.2.Payment using a RecurringToken](#32payment-using-a-recurringtoken) 
-    - [3.3.Canceling a RecurringToken](#33cancelling-a-recurringtoken)
-  - [4.Chargebacks](#4chargebacks)
+#Links Rapidos
+- [Como Usar](#como-usar) 
+  - [1.Autenticação](#1autenticação) 
+    - [1.1.Criar uma Aplicação](#11criar-uma-aplicação)
+    - [1.2.Obter um token de acesso](#12obter-um-token-de-acesso)
+    - [1.3.Fazer uma chamada na API](#13fazer-uma-chamada-na-api)
+  - [2.Pagamento Único](#2pagamento-unico)
+    - [2.1.Fazer seu Primeiro Pagamento](#21fazer-seu-primeiro-pagamento)
+      - [2.1.1.Criar Pagamento](#211criar-pagamento)
+      - [2.1.2.Aprovar Pagamento](#212aprovar-pagamento)
+      - [2.1.3.Cancelar Pagamento](#213cancelar-pagamento)
+      - [2.1.4.Executar Pagamento](#214executar-pagamento)
+  - [3.Pagamento Recorrente](#3pagamento-recorrente)
+    - [3.1.Obtendo o Token de Recorrência](#31obtendo-o-token-de-recorrência)
+    - [3.2.Pagamento usando o Token de Recorrência](#32pagamento-usando-o-token-de-recorrência) 
+    - [3.3.Cancelando um Token de Recorrência](#33cancelando-um-token-de-recorrência)
+  - [4.Estornos](#4estornos)
   
 
 <br/>
 
-- [API RESOURCE REFERENCE](#api-resource-reference)
-  - [1.Authentications](#1authentications)
-  - [2.Payment](#2payment)
-  - [3.Recurring](#3recurring)
-  - [4.Chargeback](#4recurring)
-- [Contact](#contact)
+- [REFERENCIA DE RECURSOS DA API](#referencia-de-recursos-da-api)
+  - [1.Autenticação](#1autenticação)
+  - [2.Pagamento](#2pagamento)
+  - [3.Recorrência](#3recorrência)
+  - [4.Estorno](#4estorno)
+- [Contato](#contato)
 
-#HOW TO USE
+#COMO USAR
 
-If you need a new payment method for your website, InDPV offers you the possibility to add POP recarga as online payment for those that don't have a bank account or credit card. They can purchase credits through sale points and use this credits in your website. 
+Se você precisa de um novo método de pagamento para seu site, a InPDV te oferece a possibilidade de adicionar o POP Recarga como um método de pagamento para aqueles que não possuem cartão de credito ou conta em banco. Eles compram crédito em nossos pontos de venda, e usam esses créditos para comprar em seu site.
 
-##1.Authentication
+##1.Autenticação
 
-There are three simple steps in order to make your first REST API call. 
+Existem 3 etapas simples para realizar sua primeira chamada na nossa API REST.
 
-###1.1.Create Application
-Request your  ''client_id''  and ''client_secret'' from InPDV team(**suporte@inpdv.com.br**), or use the [Sandbox Example Store](https://github.com/POPRecarga/PartnerAPI/wiki/Sandbox-Informations#sandbox-api) in order to test our API calls.
+###1.1.Criar uma Aplicação
+Peça seu  ''client_id''  e ''client_secret'' para o time InPDV(**suporte@inpdv.com.br**), ou use nossa [Loja de Exemplo](https://github.com/POPRecarga/PartnerAPI/wiki/Sandbox-Informations#sandbox-api) para testar as chamadas na nossa API.
 
-###1.2.Obtain an access token
-Before your application can access InPDV private data using the API, it must obtain an access token that grants access to our API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
+###1.2.Obter um token de acesso
+Antes de sua aplicação ser capaz de acessar a parte privada de nossa API, ela precisa obter um Token de Acesso. Para fazer isso, basta realizar um HTTP Basic Authentication no caminho /token usando o seu client_id e secret incluindo a chave grant_type predefinido como client_credentials no corpo da requisição. Nosso servidor de autorização vai responder sua chamada com um Token de Acesso. O Tipo especifico de Token que a InPDV fornece é chamado de “Bearer Token”.
 
-_The following is a POST request example to obtain access token:_
+_Abaixo temos uma requisição POST exemplificando como obter o token de acesso:_
 ```
 POST /token HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -50,7 +50,7 @@ Content-Length: 71
 grant_type=client_credentials&client_id=3&client_secret=3333
 ```
 
-The body of the request is all on one line. However, line feeds have been added to make the examples easier to read.
+O corpo da requisição está todo em uma linha. No entanto, quebras de linha foram adicionadas para tornar os exemplos mais fáceis de ler. 
 ```
 POST /token HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -62,7 +62,7 @@ grant_type=client_credentials
 &client_secret=3333
 ```
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
 
 ```
 HTTP/1.1 200 OK
@@ -74,9 +74,9 @@ HTTP/1.1 200 OK
 }
 ```
 
-###1.3.Make an API call
+###1.3.Fazer uma chamada na API
 
-Once you have your access token, you’re ready to start making your calls. Here’s a simple call to test InPDV API using just a few informations.
+Depois de ter seu token de acesso, você estará pronto para começar a fazer suas chamadas. Aqui está uma simples chamada para testar a nossa API usando apenas algumas informações.
 
 ```
 GET /users/me HTTP/1.1
@@ -84,7 +84,7 @@ Host: api.sandbox.inpdv.com.br
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
@@ -94,7 +94,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-InPDV-issued access tokens can be used to access all the REST API endpoints and have a finite lifetime. You must write code to detect when an access token expires. You can either do this by keeping track of the ‘expires_in’ value (returned as a value in seconds) in the token request, or handle the error response (401 Unauthorized) from the API endpoint when an expired token is used.
+Os tokens de acesso emitidos pelo InPDV podem ser usados ​​para acessar todos os endpoints da REST API e tem uma vida útil limitada. Você deve escrever um código para detectar quando um token de acesso expira. Você pode fazer isso mantendo o controle do valor 'expires_in' (retornado como um valor em segundos) na solicitação do token, ou tratando a  resposta de erro (401 Unauthorized) do ponto de extremidade da API quando um token expirado é usado.
 
 ***
 
@@ -104,32 +104,32 @@ InPDV-issued access tokens can be used to access all the REST API endpoints and 
 <br />
 <br />
 
-##2.One-Time Payment
+##2.Pagamento Unico
 
-The one-time payment involve three steps:
+O pagamento único envolve três etapas:
 
-**I.Pass payment information to create a payment:**
-First collect payment details from the user and pass them to InPDV. We will create a _pending_ transaction that needs user approval.
+**I.Passar informações para criar um pagamento:**
+Primeiro colete detalhes de pagamento do usuário e passe-os para o InPDV. Com essas informações criaremos uma transação _pendente_ que precisa da aprovação do usuário.
 
-**II.Payment approval:**
-The user must approve the payment before you can execute and complete the sale. In order to do so, the user must give you an OTP.
+**II.Aprovação de pagamento:**
+O usuário deve aprovar o pagamento antes que você possa executar e concluir a venda. Para isso, o usuário deve fornecer uma OTP(senha única).
 
-**III.Execute the payment:**
-When the user approves the payment you can then, execute and complete it.
+**III.Executar o pagamento:**
+Quando o usuário aprova o pagamento, você pode então executá-lo e completá-lo.
 
-For all forms of payments using InPDV, the user must activate his account previously. If the user is not already active, he will finish the order upon completing his registration.
+Para todas as formas de pagamentos usando POP Recarga, o usuário deve ativar sua conta anteriormente. Se o usuário ainda não estiver ativo, ele terminará a ordem ao concluir o registro.
 
-![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/SiteFlux.PNG)
+![Fluxogram](https://raw.githubusercontent.com/POPRecarga/Br-PartnerAPI/master/SiteFlux.PNG)
 
-###2.1.Make your first payment
+###2.1.Fazer seu Primeiro Pagamento
 
-There are three simple steps to make your first payment using API Integration – SMS Token call.
+Há três etapas simples para fazer seu primeiro pagamento usando a Integração de API - Chamada de Token de SMS.
 
-####2.1.1.CREATE PAYMENT
+####2.1.1.CRIAR PAGAMENTO
 	
-To create a payment transaction you must to make a POST request in /payments resource.
+Para criar uma transação de pagamento, você deve fazer uma solicitação POST no recurso /payments.
  
-_The following is a POST request example to create a payment transaction._
+_O seguinte é um exemplo de solicitação POST para criar uma transação de pagamento._
 ```
 POST /payments HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -149,13 +149,13 @@ Content-Length: 190
 }
 ```
 
->Obs:The parameters “brandId”, “currencyCode” and "referralCode" are optional.
+>Obs:Os parâmetros "brandId", "currencyCode" e "referralCode" são opcionais.
 
->Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
+>Obs2:O parâmetro "identifier" é um número de telefone do usuário no formato E.164. Por exemplo, +5511999999999
 
->Obs3: InPDV API create its own transactionIds, if you want to keep track of your application generated ids use the parameter _"referralCode"_
+>Obs3:A API da InPDV cria seus próprios transactionIds, se você quiser manter o controle dos ids gerados pelo seu aplicativo, pode usar o parâmetro _ "referralCode" _
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
  ```
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
@@ -180,11 +180,11 @@ Content-Type: application/json; charset=utf-8
     }]
 }
 ```
->Obs: The response of create payment operation has all links that you need to get approve or cancel the specified >transaction.
+>Obs: A resposta da operação de criar pagamento tem todos os links que você precisa para obter aprovação ou cancelar a  transação especificada.
 
-####2.1.2.PAYMENT APPROVAL
+####2.1.2.APROVAR PAGAMENTO
 	
-To approve a payment transaction you must make a PUT request in /payments/{transactionId}/token/{token} resource, where {transactionId} is the identifier of a previously created transaction and {token} is alphanumeric value sent to the user.
+Para aprovar uma transação de pagamento, você deve fazer uma solicitação PUT no recurso /payments/{transactionId}/token/{token}, onde {transactionId} é o identificador de uma transação previamente criada e {token} é o valor alfanumérico(OTP) enviado ao usuário
 
 _The following is a PUT request example to approve a payment:_
 ```
@@ -194,7 +194,7 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
@@ -219,23 +219,23 @@ Content-Type: application/json; charset=utf-8
     }]
 }
 ```
->Obs: The response of payment approval has all links that you need to execute or get the specified transaction.
+>Obs: A resposta tem todos os links que você precisa para executar, cancelar ou obter a transação especificada.
 
-####2.1.3.CANCEL PAYMENT
-To cancel a payment you must make a PUT request in /payments/{transactionId}/cancel resource, where {transactionId} is the  identifier of a previously created or approved payment transaction.
+####2.1.3.CANCELAR PAGAMENTO
+Para cancelar um pagamento, você deve fazer um pedido PUT no recurso /payments/{transactionId}/cancel , onde {transactionId} é o identificador de uma transação de pagamento previamente criada ou aprovada.
 
-_The following is a PUT request example to cancel a payment:_
+_O seguinte é um exemplo de requisição PUT para cancelar um pagamento:_
 ```
 PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel HTTP/1.1
 Host: sandbox.api.sandbox.inpdv.com.br 
 Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
->Obs: The payment will be canceled should not have been previously executed. You can cancel payment transactions already created or approved. 
+>Obs: O pagamento será cancelado caso não tenha sido previamente executado. Você pode cancelar as transações de pagamento já criadas ou aprovadas. 
 
->Obs2: All transactions pending approval or pending execution are automatically canceled after an interval.
+>Obs2: Todas as transações pendentes de aprovação ou execução são automaticamente canceladas após um intervalo.
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
@@ -249,13 +249,13 @@ Content-Type: application/json; charset=utf-8
         "method":"Get"
     }]}
 ```
->Obs: The response of execute payment has only a link that you can get the specified transaction.
+>Obs: A resposta tem apenas um link do qual você pode obter a transação especificada.
 
-####2.1.4.EXECUTE PAYMENT
+####2.1.4.EXECUTAR PAGAMENTO
 	
-To execute a payment you must make a PUT request in /payments/{transactionId}/execute resource, where {transactionId} is the identifier of a previously created and approved payment transaction.
+Para executar um pagamento, você deve fazer uma requisição PUT no recurso /payments/{transactionId}/execute , onde {transactionId} é o identificador de uma transação de pagamento previamente criada e aprovada.
 
-_The following is an example PUT request to execute a payment:_
+_O seguinte é um exemplo de solicitação PUT para executar um pagamento:_
 ```
 PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/execute HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -263,7 +263,7 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8 
@@ -278,7 +278,7 @@ Content-Type: application/json; charset=utf-8
     }]
 }
 ```
->Obs: The response of execute payment has only a link that you can get the specified transaction.
+>Obs: A resposta tem apenas um link que você pode obter a transação especificada.
 
 ***
 
@@ -288,17 +288,17 @@ Content-Type: application/json; charset=utf-8
 <br />
 <br />
 
-##3.Recurring Payments
+##3.Pagamento Recorrente
 
-###3.1.Getting a RecurringToken
+###3.1.Obtendo o Token de Recorrência
 
-In order to make a recurring payment you must first authenticate the relationship between your application and the client. This is a two steps process and your application must have recurring payments permissions:
+Para fazer um pagamento recorrente, primeiro você deve autenticar a relação entre seu aplicativo e o cliente. Este é um processo de duas etapas e sua aplicação deve ter permissões de pagamentos recorrentes:
 
-**AUTHENTICATION**
+**AUTENTICAÇÃO**
 
-	First collect user identifier and pass it to InPDV.
+	Primeiro colete o identificador do usuário e o passe para a API.
 
-_The following is a PUT request example to generate an authentication OTPassword for the user._
+_O seguinte é um exemplo de requisição PUT para gerar uma autenticação OTPassword para o usuário._
 ```
 PUT /recurring/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -306,16 +306,16 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
-The expected response is:
+A resposta esperada é:
 > HTTP/1.1 200 OK
 
-![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/Recurring.PNG)
+![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/Br-PartnerAPI/master/Recurring.PNG)
 
-**AUTHORIZATION**
+**AUTORIZAÇÃO**
 
- After the authentication request, you need to collect the one-time password from the client in order to authorize and generate a recurring token for your application
+Após a solicitação de autenticação, você precisa coletar a senha única do cliente para autorizar e gerar um token recorrente para sua aplicação
 
-_The following is a POST request example to authorize your application in order to get the recurring token._
+_O seguinte é um exemplo de requisição POST para autorizar sua aplicação e obter o token recorrente._
 ```
 POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -325,8 +325,9 @@ Content-Length: 8
 
 “ClientOTP”
 ```
-	
-_The following is the sample response:_ 
+>Obs: “ClientOTP” deve ser passado diretamente no corpo da requisição
+
+_Abaixo temos um exemplo de resposta da amostra:_ 
 ```
 HTTP/1.1 200 OK
 Content-Length: 130
@@ -335,17 +336,17 @@ Content-Type: application/json; charset=utf-8
   
 "2348f9d3e20f29f7cf0a964dd2d3edb359c86f497f8b12f13b6e5c9a8c3be374c491afa7f516c13629a47c2e03ce93d3392beab3a2e5a7150b7776fb9f3722f0"
 ```
->Obs: The recurringToken of the user must be passed on whenever you want to make a recurring payment
+>Obs: O recurringToken do usuário deve ser repassado sempre que você quiser fazer um pagamento recorrente
 
-![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/Recurring2.PNG)
+![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/Br-PartnerAPI/master/Recurring2.PNG)
 
-###3.2.Payment using a RecurringToken
+###3.2.Pagamento usando o Token de Recorrência
 
-Having the recurring Token of the user, making and executing a payment become simple, all you need to do is pass the purchase information and recurring token to the InPDV API.
+Tendo o Token recorrente do usuário, fazer e executar um pagamento tornam-se simples, tudo o que você precisa fazer é passar as informações de compra e o token recorrente para a nossa API.
 
-**PAYMENT**
+**PAGAMENTO**
 	
-_The following POST is an example of request to create and execute a new payment using the recurring method._
+_O POST a seguir é um exemplo de requisição para criar e executar um novo pagamento usando o método recorrente._
 ```
 POST /recurring/payment HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -364,10 +365,10 @@ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
     }
 }
 ```
->Obs:The parameters “brandId” and “currencyCode” are optional.
->Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
+>Obs:Os parâmetros "brandId" e "currencyCode" são opcionais.
+>Obs2:O parâmetro "identifier" é um número de telefone do usuário no formato E.164. Por exemplo, +5511999999999
 
-_The following is the sample response:_
+_Abaixo temos um exemplo de resposta da amostra:_
 ```
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
@@ -382,13 +383,13 @@ Content-Type: application/json; charset=utf-8
     }]
 }
 ```
-The response of recurring payment has only a link where you can get the specified transaction.
+A resposta do pagamento recorrente tem apenas um link onde você pode obter a transação especificada.
 
-![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/Recurring3.PNG)
+![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/Br-PartnerAPI/master/Recurring3.PNG)
 
-###3.3.Cancelling a RecurringToken
+###3.3.Cancelando um Token de Recorrência
 
-If for some reason the client or your application need to end the Recurring relationship all you need to do is make a single PUT request. Once the RecurringToken is canceled he can't be used anymore, but if you want you can create a new one by re-doing the [3.1 process](#31getting-a-recurringtoken)
+Se, por algum motivo, o cliente ou o aplicativo precisar terminar o relacionamento recorrente, tudo o que você precisa fazer é fazer um único pedido PUT. Uma vez que o Token de Recorrência é cancelado, ele não pode mais ser usado, mas se você quiser, você pode criar um novo refazendo o [processo 3.1] (#31obtendo-o-token-de-recorrência)
 
 
 ```
@@ -398,7 +399,7 @@ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
   
 ```
 
-_The expected response is:_
+_A resposta esperada é:_
 > HTTP/1.1 200 OK
 
 
@@ -410,11 +411,11 @@ _The expected response is:_
 <br />
 <br />
 
-##4.Chargebacks
+##4.Estornos
 
-To execute a chargeback transaction you must make a GET request in /chargebacks/{transactionId} resource, where {transactionId} is the identifier of a previously executed transaction.
+Para executar um estorno, você deve fazer uma requisição GET no recurso /chargebacks/{transactionId} , onde {transactionId} é o identificador de uma transação executada anteriormente.
 
-The following is an example GET request to execute a chargeback.
+_O seguinte é um exemplo de requisição GET para executar um estorno._
 ```
 GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8 HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
