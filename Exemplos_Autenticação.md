@@ -1,11 +1,11 @@
-#Authentications
+#Autenticação
 
-|Method	|Resource|Notes	|
+|Método	|Recurso|Notas|
 |---	|---	 |---	    |
-|POST|/token|Retrieves an access token to use the system|
+|POST|/token|Recupera um token de acesso para usar o sistema|
 <br/>
 
-**Valid POST at /token request:**
+**Requisição POST valida em /token:**
 ```
 POST /token HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -16,7 +16,7 @@ grant_type=client_credentials&client_id=3&client_secret=3333
 ```
 <br/>
 
-**Success POST at /token response:**
+**Resposta valida da requisição POST em /token:**
 ```
 HTTP/1.1 200 OK
 
@@ -31,7 +31,7 @@ HTTP/1.1 200 OK
 ```
 <br/>
 
-**Wrong client_id/client_secret at /token POST response:**
+**Resposta quando o client_id/client_secret estão errados:**
 ```
 HTTP/1.1 400 Bad Request
 
@@ -41,7 +41,7 @@ HTTP/1.1 400 Bad Request
 ```
 <br/>
 
-**If the access token is expired/not valid, the sample response of any request will be:**
+**Caso o token de acesso esteja expirado/errado a resposta de qualquer requisição deve ser:**
 ```
 HTTP/1.1 401 Unauthorized
 Content-Length: 61
