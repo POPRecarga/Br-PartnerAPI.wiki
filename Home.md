@@ -446,7 +446,7 @@ A mesma transação pode ter qualquer número de estornos parciais que você des
 
 ##1.Autenticação
 
-|Method	|Resource|Notes	|
+|Método|Recurso|Notas|
 |---	|---	 |---	    |
 |POST|/token|Recupera um token de acesso para usar o sistema|
 Para mais exemplos de autenticação [clique aqui](https://github.com/POPRecarga/Br-PartnerAPI/wiki/Exemplos_Autentica%C3%A7%C3%A3o)
@@ -455,7 +455,7 @@ Para mais exemplos de autenticação [clique aqui](https://github.com/POPRecarga
 ##2.Pagamento
 >Somente usuários autenticados podem fazer isso.
 
-|Method|Resource|Notes|
+|Método|Recurso|Notas|
 |---	|---	|---	|
 |POST|/payments|Cria um novo pagamento no sistema.|
 |PUT|/payments/{transactionId}/execute| Executa a transação especificada.|
@@ -469,7 +469,7 @@ Para obter mais exemplos de pagamento [clique aqui](https://github.com/POPRecarg
 ##3.Recorrência
 > Somente usuários especialmente autenticados podem fazer isso.
 
-|Method|Resource|Notes|
+|Método|Recurso|Notas|
 |---	|---	|---	|
 |PUT|/recurring/{identifier}|Gera um OTPassword para o cliente.|
 |POST|/recurring/authorize/{identifier}|Autorize sua aplicação a usar OCTB com o recurringToken do usuário.|
@@ -482,7 +482,7 @@ Para mais exemplos de recorrência [clique aqui](https://github.com/POPRecarga/B
 ##4.Estorno
 >Somente usuários autenticados podem fazer isso.
 
-|Method|Resource|Notes|
+|Método|Recurso|Notas|
 |---|---|---|
 |GET|/chargebacks/{transactionId}|Executa o estorno da transação.| 
 |PUT|/chargebacks/{transactionId}/partial|Executa o estorno parcial.|
