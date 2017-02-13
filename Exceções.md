@@ -1,7 +1,7 @@
 #InPDV Exceptions
 
 ##Exception Codes
-|Code|Code Description|
+|Código|Descrição do Código|
 |:---:|---   |
 |1|[NotFound](#1notfound)|
 |2|[InvalidIdentifier](#2invalididentifier)|
@@ -21,20 +21,20 @@
 ##Exception Information
 
 ###1.NotFound
-**Error message:** _Recurring Token doesnt exist or it was cancelled_
+**Mensagem de erro:** _Recurring Token doesnt exist or it was cancelled_
 
 This message occurs when the API tries to use/delete a RecurringToken that doesn't exist.
 > Obs: The user can delete any of his RecurringTokens at his POP private area.
 
 ###2.InvalidIdentifier
-**Error message:** _identifier must be informed_
+**Mensagem de erro:** _identifier must be informed_
 
 This message occurs when the API receives no identifier when it is a mandatory field.
 
 ###4.InvalidTransaction
 There are a few different error messages for this code, they are listed and explained below:
 
-|Error Message|Description|
+|Mensagem de Erro|Descrição|
 |:---|:---   |
 |_This customer is not currently active_|This happens when the API tries to authorize a transaction of an inactive Customer (users are activated during payment creation).|
 |_RecurringToken is not active_|This message occurs when the API tries to use a RecurringToken that is not active in our database.|
@@ -46,57 +46,57 @@ There are a few different error messages for this code, they are listed and expl
 |_The transaction can't receive a chargeback because its time limit is expired._|This error occurs when the API tries to chargeback a transaction that has reached its limit date of chargeback.|
 
 ###5.NotAuthorizedTransaction
-**Error message:** _The transaction must be authorized._
+**Mensagem de erro:** _The transaction must be authorized._
 
 This message occurs when the API tries to execute a transaction that wasn't authorized.
 
 ###6.InsufficientBalance
-**Error message:** _This customer dont have suficient balance._
+**Mensagem de erro:** _This customer dont have suficient balance._
 
 This message occurs when the API tries to create/authorize/execute a transaction, and the client don't have enough POPs. In all cases our API sends SMS to inform the user that he needs more credit.
 
 ###7.ExpiredTransactionToken
-**Error message:** _The transaction token has expired by timeout._
+**Mensagem de erro:** _The transaction token has expired by timeout._
 
 This message occurs when the API tries to authorize a transaction that have an expired token (expiration time = 3 minutes). This exception also occurs when the API tries to resend an expired transaction token.
 
 ###8.InvalidTransactionToken
-**Error message:** _The transaction token is invalid._
+**Mensagem de erro:** _The transaction token is invalid._
 
 This message occurs when the API tries to authorize a transaction but the validation token is wrong.
 
 ###9.AlreadyExecutedTransaction
-**Error message:** _The transaction already has its final state._
+**Mensagem de erro:** _The transaction already has its final state._
 
 This message occurs when the API tries to process a transaction that is already processed.
 >Ex. trying to execute a transaction that is finished or cancelled will result on this exception.
 
 ###10.NotAuthorizedApplication
-**Error message:** _The application is not authorized to do this operation._
+**Mensagem de erro:** _The application is not authorized to do this operation._
 
 This message occurs when an application tries to do an operation that he doesn't have permission.
 
 ###13.LockedCustomer
-**Error message:** _This customer can't do a payment because your status is locked._
+**Mensagem de erro:** _This customer can't do a payment because your status is locked._
 
 This message occurs when the API tries to create/authorize/execute a payment and the user account is locked for security reasons
 
 ###15.InvalidContractConfiguration
-**Error message:** _The contract is expired._
+**Mensagem de erro:** _The contract is expired._
 
 This message occurs when the contract between your application and our API is expired. Please contact suporte@inpdv.com.br for more information.
 
 ###16.ValidationTokenMisMatch
-**Error message:** _validation token does not match_
+**Mensagem de erro:** _validation token does not match_
 
 This message occurs when the API tries to Authorize a new RecurringToken but the ValidationToken is wrong.
 
 ###17.AlreadyAuthorizedTransaction
-**Error message:** _The transaction already has been authorized._
+**Mensagem de erro:** _The transaction already has been authorized._
 
 This message occurs when the API tries to authorize a transaction that is already authorized.
 
 ###18.TokenAlreadyUsed
-**Error message:** _token already used_
+**Mensagem de erro:** _token already used_
 
 This message occurs when the user tries to use the same token to validate more than one operation. Because we use Time-based One-time Password the user must wait for a while before we can generate a new token for him.
