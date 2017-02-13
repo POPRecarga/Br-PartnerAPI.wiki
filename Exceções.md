@@ -35,14 +35,14 @@ Há algumas mensagens de erro diferentes para este código, elas são listadas e
 
 |Mensagem de Erro|Descrição|
 |:---|:---   |
-|_This customer is not currently active_|This happens when the API tries to authorize a transaction of an inactive Customer (users are activated during payment creation).|
-|_RecurringToken is not active_|This message occurs when the API tries to use a RecurringToken that is not active in our database.|
-|_RecurringToken is now locked for mismatching._|This message occurs when the comparation between the RecurringToken sent to our API and the one saved in our database fails.|
-|_The transaction is not pending._|This message occurs when the API tries to resend a transaction token and the transaction is not pending.|
-|_This transaction can't receive a chargeback._|This error occurs when the API tries to chargeback a transaction that already have a chargeback.|
-|_The chargeback exceeds the transaction available amount._|This error occurs when the API tries to chargeback a transaction that exceeds the contract limit.|
-|_The chargeback exceeds the transaction available amount._|This message occurs when the API tries to chargeback a value bigger than the available for the transaction.|
-|_The transaction can't receive a chargeback because its time limit is expired._|This error occurs when the API tries to chargeback a transaction that has reached its limit date of chargeback.|
+|_This customer is not currently active_|Isso acontece quando a API tenta autorizar uma transação de um Cliente inativo (os usuários são ativados durante a criação do pagamento).|
+|_RecurringToken is not active_|Esta mensagem ocorre quando a API tenta usar um RecurringToken que não está ativo em nosso banco de dados.|
+|_RecurringToken is now locked for mismatching._|Esta mensagem ocorre quando a comparação entre o RecurringToken enviado para a nossa API e o salvo no nosso banco de dados falha.|
+|_The transaction is not pending._|TEsta mensagem ocorre quando a API tenta reenviar um token de transação e a transação não está pendente.|
+|_This transaction can't receive a chargeback._|Este erro ocorre quando a API tenta estornar uma transação que já tem um estorno.|
+|_The chargeback exceeds the transaction available amount._|Este erro ocorre quando a API tenta cobrar uma transação que excede o limite do contrato.|
+|_The chargeback exceeds the transaction available amount._|Esta mensagem ocorre quando a API tenta carregar um valor maior que o disponível para a transação.|
+|_The transaction can't receive a chargeback because its time limit is expired._|Este erro ocorre quando a API tenta estornar uma transação que atingiu sua data limite de estorno.|
 
 ###5.NotAuthorizedTransaction
 **Mensagem de erro:** _The transaction must be authorized._
