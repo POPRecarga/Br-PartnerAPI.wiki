@@ -23,16 +23,15 @@
 ###1.NotFound
 **Mensagem de erro:** _Recurring Token doesnt exist or it was cancelled_
 
-This message occurs when the API tries to use/delete a RecurringToken that doesn't exist.
-> Obs: The user can delete any of his RecurringTokens at his POP private area.
+Esta mensagem ocorre quando a API tenta usar / excluir um RecurringToken que não existe
 
 ###2.InvalidIdentifier
 **Mensagem de erro:** _identifier must be informed_
 
-This message occurs when the API receives no identifier when it is a mandatory field.
+Esta mensagem ocorre quando a API não recebe nenhum identificador quando é um campo obrigatório.
 
 ###4.InvalidTransaction
-There are a few different error messages for this code, they are listed and explained below:
+Há algumas mensagens de erro diferentes para este código, elas são listadas e explicadas abaixo:
 
 |Mensagem de Erro|Descrição|
 |:---|:---   |
@@ -48,55 +47,55 @@ There are a few different error messages for this code, they are listed and expl
 ###5.NotAuthorizedTransaction
 **Mensagem de erro:** _The transaction must be authorized._
 
-This message occurs when the API tries to execute a transaction that wasn't authorized.
+Esta mensagem ocorre quando a API tenta executar uma transação que não foi autorizada.
 
 ###6.InsufficientBalance
 **Mensagem de erro:** _This customer dont have suficient balance._
 
-This message occurs when the API tries to create/authorize/execute a transaction, and the client don't have enough POPs. In all cases our API sends SMS to inform the user that he needs more credit.
+Esta mensagem ocorre quando a API tenta criar / autorizar / executar uma transação e o cliente não tem POP suficiente. Em todos os casos, nossa API envia SMS para informar ao usuário que ele precisa de mais crédito.
 
 ###7.ExpiredTransactionToken
 **Mensagem de erro:** _The transaction token has expired by timeout._
 
-This message occurs when the API tries to authorize a transaction that have an expired token (expiration time = 3 minutes). This exception also occurs when the API tries to resend an expired transaction token.
+Esta mensagem ocorre quando a API tenta autorizar uma transação com um token expirado (tempo de expiração = 3 minutos). Esta exceção também ocorre quando a API tenta reenviar um token de transação expirado.
 
 ###8.InvalidTransactionToken
 **Mensagem de erro:** _The transaction token is invalid._
 
-This message occurs when the API tries to authorize a transaction but the validation token is wrong.
+Essa mensagem ocorre quando a API tenta autorizar uma transação, mas o token de validação está errado.
 
 ###9.AlreadyExecutedTransaction
 **Mensagem de erro:** _The transaction already has its final state._
 
-This message occurs when the API tries to process a transaction that is already processed.
->Ex. trying to execute a transaction that is finished or cancelled will result on this exception.
+Esta mensagem ocorre quando a API tenta processar uma transação que já está processada.
+>Ex. Tentar executar uma transação que é concluída ou cancelada resultará nesta exceção.
 
 ###10.NotAuthorizedApplication
 **Mensagem de erro:** _The application is not authorized to do this operation._
 
-This message occurs when an application tries to do an operation that he doesn't have permission.
+Esta mensagem ocorre quando um aplicativo tenta executar uma operação que ele não tem permissão.
 
 ###13.LockedCustomer
 **Mensagem de erro:** _This customer can't do a payment because your status is locked._
 
-This message occurs when the API tries to create/authorize/execute a payment and the user account is locked for security reasons
+Esta mensagem ocorre quando a API tenta criar / autorizar / executar um pagamento e a conta de usuário é bloqueada por razões de segurança
 
 ###15.InvalidContractConfiguration
 **Mensagem de erro:** _The contract is expired._
 
-This message occurs when the contract between your application and our API is expired. Please contact suporte@inpdv.com.br for more information.
+Esta mensagem ocorre quando o contrato entre a sua aplicação ea nossa API expirou. Entre em contato com suporte@inpdv.com.br para mais informações.
 
 ###16.ValidationTokenMisMatch
 **Mensagem de erro:** _validation token does not match_
 
-This message occurs when the API tries to Authorize a new RecurringToken but the ValidationToken is wrong.
+Esta mensagem ocorre quando a API tenta Autorizar um novo RecurringToken mas o ValidationToken está errado.
 
 ###17.AlreadyAuthorizedTransaction
 **Mensagem de erro:** _The transaction already has been authorized._
 
-This message occurs when the API tries to authorize a transaction that is already authorized.
+Esta mensagem ocorre quando a API tenta autorizar uma transação que já está autorizada.
 
 ###18.TokenAlreadyUsed
 **Mensagem de erro:** _token already used_
 
-This message occurs when the user tries to use the same token to validate more than one operation. Because we use Time-based One-time Password the user must wait for a while before we can generate a new token for him.
+Essa mensagem ocorre quando o usuário tenta usar o mesmo token para validar mais de uma operação. Como usamos uma Senha Única baseada no Tempo, o usuário deve esperar um pouco antes de conseguir gerar um novo token.
