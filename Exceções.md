@@ -1,6 +1,6 @@
-#InPDV Exceptions
+#Exceções da InPDV
 
-##Exception Codes
+##Códigos de Exceção
 |Código|Descrição do Código|
 |:---:|---   |
 |1|[NotFound](#1notfound)|
